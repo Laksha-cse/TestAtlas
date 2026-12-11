@@ -1,17 +1,18 @@
-const express = require('express')
-const mongoose = require('mongoose')
-require('dotenv').config()
+
+const express = require('express');
+const mongoose = require('mongoose');
+require('dotenv').config();
+
+const app = express();
 
 mongoose.connect(process.env.MONGO_URI)
-.then(()=>{
-    console.log("database connected")
+.then(() => {
+    console.log("connected to MongoDB Atlas");
 })
-.catch((err)=>{
-    console.group(err)
-})
+.catch((err) => {
+    console.log(err.message);
+});
 
-
-let app = express();
-app.listen(process.env.port||4000,()=>{
-    console.log("server  is running on port 4000")
-})
+app.listen(process.env.PORT || 4000, () => {
+    console.log(`server is running on port ${process.env.PORT || 4000}`);
+});
