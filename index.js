@@ -30,7 +30,7 @@ let userschema = mongoose.Schema({
     }
 },{timestamps:true})
 
-let userModel = mongoose.model("users",userSchema);
+let userModel = mongoose.model("users",userschema);
 
 
 app.post("/register",(req,res)=>{
